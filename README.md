@@ -6,6 +6,12 @@ A small tray app for switching the default audio device on Windows 10 and 11.
 unpack it into a folder of your own (not Program Files, so that updates can be installed), and start `SoundPicker.exe`. There is
 nothing else to install. The program isn't signed, so Windows may ask before it runs it the first time.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/eclectique/SoundPicker/main/docs/popup-dark.png" width="320" alt="The device list in dark mode: playback and recording devices with volume sliders, and the programs playing through them">
+  &nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/eclectique/SoundPicker/main/docs/popup-light.png" width="320" alt="The same list in light mode">
+</p>
+
 - **Click the tray icon** to open the device list; click a device to make it the default.
   The tray icon shows the current playback device (headphones, speakers, …) and is crossed out in red when muted;
   a small blue Bluetooth sign in its upper left corner means the current device is a Bluetooth one.
@@ -50,6 +56,11 @@ nothing else to install. The program isn't signed, so Windows may ask before it 
   device in your list when the current one is disconnected.
 - In the list: Up/Down select, Enter chooses, Left/Right change the volume, M mutes, F2 renames, Esc closes.
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/eclectique/SoundPicker/main/docs/program-menu.png" width="468" alt="Right-click menu of a program: mute it, set it to 100 %, mute everything else, or play it through another device">
+  <br><em>Right-click a program to mute everything else or play it through another device.</em>
+</p>
+
 ## Updates
 
 Once a day SoundPicker asks GitHub whether there is a new version (it sends nothing but its own name and version), and says so
@@ -58,6 +69,10 @@ without your click. An update is only used when it comes from SoundPicker's own 
 GitHub gives for it, and contains the version it says. If the new version can't be put in place, the old one stays.
 
 ## Settings
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/eclectique/SoundPicker/main/docs/settings-devices.png" width="800" alt="The Devices page of the settings, with a live preview of the list beside it">
+</p>
 
 A **green dot** marks what is new in this version, on the option and on its page's name. The next version clears it;
 to clear the dots yourself, choose Clear at the bottom of the settings, or Clear dots in Settings > Behaviour.
@@ -78,6 +93,10 @@ scroll, so the buttons stay in reach. It is light or dark like Windows apps
 | Programs | Whether each program's volume and mute are remembered, whether long names move, and how far other programs are lowered during a call. A call is when a program from the list there uses a microphone; edit the list to add or remove programs (names as in Task Manager's Details, with or without .exe). |
 | Shortcuts | Open or close the list, next playback device, microphone mute, the on-screen notice, the microphone tray icon and push-to-talk. Shortcuts are caught globally with a keyboard hook before other programs see them, so Alt+Space opens SoundPicker instead of a window's system menu, even when another program (PowerToys Run, a chat app) uses the same combination. While a window running as administrator is in front, only combinations no other program owns still work. Shortcuts keep working while the settings window is open (Alt+Space opens the list on top of it); they pause only while a shortcut box is recording a combination. |
 | Behaviour | What the tray icon shows (the current device's icon by default; a speaker with the level, the volume as a number, or the SoundPicker icon, with a preview), whether a click also sets the communication device, whether the list closes after a choice, tray-icon wheel and middle-click, the volume step, muting while the PC is locked, Start with Windows, the daily update check, and clearing the green dots. |
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/eclectique/SoundPicker/main/docs/settings-programs.png" width="800" alt="The Programs page of the settings: remembered volumes and lowering other programs during a call">
+</p>
 
 Activity meters move while a program plays through a device or records from it. SoundPicker does not open microphones itself,
 so it never turns on the Windows "microphone in use" indicator.
