@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.2
+
+- Settings > Profiles and Automation list profiles, app rules and set times by name instead of as internal text.
+- A profile's name can be typed normally again; before, every key took the cursor out of the name box.
+
 ## 1.6.1
 
 - **Clear the green dots yourself**: Clear at the bottom of the settings, or Clear dots in Settings > Behaviour.

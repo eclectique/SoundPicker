@@ -43,10 +43,26 @@ namespace SoundPicker
             public override string ToString() { return Text; }
         }
 
-        // A list box that can redraw one entry after its text changed
+        // A list box whose entries get their text from the Format event, and that can show one entry anew after its text changed
         class RefreshingListBox : ListBox
         {
-            public void RefreshAt(int index) { if (index >= 0 && index < Items.Count) RefreshItem(index); }
+            // Without this, Windows Forms never raises Format and shows the entry's ToString
+            public RefreshingListBox() { FormattingEnabled = true; }
+
+            // RefreshItem would miss a change from "calls" to "Calls"
+            public void RefreshAt(int index)
+            {
+                if (index < 0 || index >= Items.Count) return;
+                object item = Items[index];
+                bool selected = SelectedIndex == index;
+                int top = TopIndex;
+                BeginUpdate();
+                Items.RemoveAt(index);
+                Items.Insert(index, item);
+                if (selected) SelectedIndex = index;
+                TopIndex = top;
+                EndUpdate();
+            }
         }
 
         readonly AppSettings settings;
@@ -145,7 +161,7 @@ namespace SoundPicker
         readonly ComboBox cbScheduleTime = new ComboBox { DropDownStyle = ComboBoxStyle.DropDown, Width = 80, MaxDropDownItems = 12, Margin = new Padding(3, 2, 3, 2) };
         readonly ComboBox cbScheduleProfile = Combo(150);
         readonly Button btnAddSchedule = SmallButton("Add"), btnRemoveSchedule = SmallButton("Remove");
-        bool loadingProfile;
+        bool loadingProfile, renamingProfile;
         bool loadingDevice;
 
         // Programs page, and the second device on the Devices page
@@ -908,6 +924,8 @@ namespace SoundPicker
 
         void LoadSelectedProfile()
         {
+            // Refreshing the renamed entry selects it again; loading it then would disturb the name being typed
+            if (renamingProfile) return;
             var profile = SelectedProfile;
             loadingProfile = true;
             txtProfileName.Text = profile == null ? "" : profile.Name;
@@ -942,7 +960,9 @@ namespace SoundPicker
             for (int i = 0; i < schedules.Count; i++)
                 if (BelongsTo(schedules[i], profile)) { schedules[i].ProfileName = name; lbSchedules.RefreshAt(i); }
             profile.Name = name;
+            renamingProfile = true;
             lbProfiles.RefreshAt(lbProfiles.SelectedIndex);
+            renamingProfile = false;
             UpdateRuleProfiles();
         }
 
