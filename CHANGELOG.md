@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.1
+
+- **Clear the green dots yourself**: Clear at the bottom of the settings, or Clear dots in Settings > Behaviour.
+- Long program names no longer jump ahead when Windows is busy for a moment.
+- The source code is now on GitHub too.
+
 ## 1.6.0
 
 - **Remembers each program's volume and mute.** What you set in the list comes back whenever the program starts again.

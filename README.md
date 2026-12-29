@@ -59,7 +59,8 @@ GitHub gives for it, and contains the version it says. If the new version can't 
 
 ## Settings
 
-A **green dot** marks what is new in this version, on the option and on its page's name. The next version clears it.
+A **green dot** marks what is new in this version, on the option and on its page's name. The next version clears it;
+to clear the dots yourself, choose Clear at the bottom of the settings, or Clear dots in Settings > Behaviour.
 
 **Apply** saves the changes and puts them into effect at once while the window stays open; **OK** does the same and
 closes it, **Cancel** drops what wasn't applied yet. The window can be resized or maximised (the device list, the app rules
@@ -76,7 +77,7 @@ scroll, so the buttons stay in reach. It is light or dark like Windows apps
 | Automation | The apps that switch to a profile while they run, and profiles that run every day at a set time. After sleep, the last missed one runs. |
 | Programs | Whether each program's volume and mute are remembered, whether long names move, and how far other programs are lowered during a call. A call is when a program from the list there uses a microphone; edit the list to add or remove programs (names as in Task Manager's Details, with or without .exe). |
 | Shortcuts | Open or close the list, next playback device, microphone mute, the on-screen notice, the microphone tray icon and push-to-talk. Shortcuts are caught globally with a keyboard hook before other programs see them, so Alt+Space opens SoundPicker instead of a window's system menu, even when another program (PowerToys Run, a chat app) uses the same combination. While a window running as administrator is in front, only combinations no other program owns still work. Shortcuts keep working while the settings window is open (Alt+Space opens the list on top of it); they pause only while a shortcut box is recording a combination. |
-| Behaviour | What the tray icon shows (the current device's icon by default; a speaker with the level, the volume as a number, or the SoundPicker icon, with a preview), whether a click also sets the communication device, whether the list closes after a choice, tray-icon wheel and middle-click, the volume step, muting while the PC is locked, Start with Windows, and the daily update check. |
+| Behaviour | What the tray icon shows (the current device's icon by default; a speaker with the level, the volume as a number, or the SoundPicker icon, with a preview), whether a click also sets the communication device, whether the list closes after a choice, tray-icon wheel and middle-click, the volume step, muting while the PC is locked, Start with Windows, the daily update check, and clearing the green dots. |
 
 Activity meters move while a program plays through a device or records from it. SoundPicker does not open microphones itself,
 so it never turns on the Windows "microphone in use" indicator.
@@ -114,6 +115,15 @@ SoundPicker.exe --version                       print the version
 The version is also shown at the bottom of the settings dialog and near the bottom of the tray menu.
 
 Exit code 0 = done, 1 = failed (the reason is printed), 2 = wrong arguments.
+
+## Build
+
+The source is in `src`. Building needs only the .NET Framework 4.8 compiler that ships with Windows:
+
+```
+powershell -ExecutionPolicy Bypass -File build.ps1            # bin\SoundPicker.exe
+powershell -ExecutionPolicy Bypass -File build.ps1 -Package   # also dist\SoundPicker-<version>-win.zip
+```
 
 Diagnostics: `SoundPicker.exe --dump devices.txt` lists the devices; `--render popup.png [light|dark]`,
 `--render-settings settings.png [page] [light|dark]` and `--render-osd notice.png` draw the windows to images.
